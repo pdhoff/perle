@@ -1,0 +1,4 @@
+dev/ 
+.Rbuildignore 
+/doc/
+/Meta/

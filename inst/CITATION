@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Manual", 
+  title = "perle: Posterior Extended Rank Likelihood Estimation for Transformed Linear Models",
+  author = c(person("Peter", "Hoff", email = "peter.hoff@duke.edu")),
+  year = "2026",
+  note = "R package version 0.4",
+  url = "https://github.com/pdhoff/perle"
+)
+
+

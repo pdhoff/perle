@@ -1,0 +1,18 @@
+Package: perle
+Title: Posterior Extended Rank Likelihood Estimation for Transformed Linear Models
+Version: 0.4
+Authors@R: person("Peter","Hoff",email="peter.hoff@duke.edu",role=c("aut","cre"))
+Description: Rank-based estimation, inference and prediction for transformed linear models of discrete, continuous and mixed ordinal data.
+Depends: R (>= 3.5.0)
+URL: https://pdhoff.github.io/
+LinkingTo: Rcpp
+Imports: Rcpp
+Suggests:
+    knitr,
+    rmarkdown
+VignetteBuilder:
+    knitr
+Encoding: UTF-8
+BuildVignettes: false
+License: GPL (>=3) 
+Config/roxygen2/version: 8.0.0

@@ -1,0 +1,174 @@
+---
+title: "PERLE" 
+author: "Peter Hoff"
+date: "`r format(Sys.time(), '%Y-%m-%d')`"  
+output: github_document 
+--- 
+
+
+## The transformed linear model 
+
+The transformed linear model (TLM) for scalar ordinal outcomes $Y_1,\ldots, Y_n$ is that 
+```{math}
+\begin{align}
+Z & \sim N_n( X\beta,I_n) \\
+Y_i & = G(Z_i) 
+\end{align} 
+```
+where $\beta\in \mathbb R^p$, $G$ is a nondecreasing function and 
+ $X$ is an $n\times p$ observed feature matrix. This model includes ordinal probit models and generalized Box-Cox models as special cases. 
+
+
+## Posterior extended rank likelihood estimation (PERLE) for the transformed linear model 
+The extended rank likelihood (ERL) is a type of marginal likelihood for $\beta$ that does not depend on $G$, and thus is applicable for all ordinal data types.  Bayesian inference using the ERL
+provides estimation and inference for the regression parameters $\beta$, as well as Bayesian and conformal prediction intervals for future observations.
+
+
+## Installation 
+The R-package `perle` can be installed from GitHub: 
+
+
+```{r,eval=FALSE} 
+# Development version 
+pak::pak("pdhoff/perle")   
+
+# CRAN-approved version 
+# Not yes submitted 
+```
+
+
+## Reference
+
+Hoff and Basu (2026). [Extended rank regression for all ordinal data](https://arxiv.org/abs/2207.12484).
+
+
+
+## Basic usage
+
+
+### Seattle rain example  
+The package includes ten years of daily numerical rain and weather data near Seattle WA:
+
+```{r} 
+library(perle) 
+
+data(SeattleRain) 
+
+dim(SeattleRain)
+
+colnames(SeattleRain) 
+```
+
+Posterior distributions for the coefficients in the MTLM can be obtained with the `perle` function. 
+```{r,cache=TRUE}
+fit<-perle(SeattleRain[,1],SeattleRain[,-1])
+```
+
+A `summary` function for the posterior distribution of the coefficients is available:
+
+```{r}
+summary(fit) 
+```
+
+Here is a plot of more or less the same information: 
+
+```{r}
+plot(fit) 
+```
+
+### Income by degree example
+Exactly the same code can be used to analyze ordered categorical data, such as a sample of individual-level income categories obtained from the 2024 General Social Survey. 
+
+
+
+```{r} 
+library(perle) 
+
+data(IncomeByDegree)
+
+dim(IncomeByDegree)
+
+colnames(IncomeByDegree) 
+```
+
+As before, posterior distributions for the coefficients in the MTLM can be obtained with the `perle` function. 
+```{r,cache=TRUE}
+fit<-perle(IncomeByDegree[,1],IncomeByDegree[,-1])
+```
+
+Here is the posterior summary:
+
+```{r}
+summary(fit) 
+```
+
+Here is a plot with 95% posterior confidence intervals for the regression coefficients:
+
+```{r}
+plot(fit) 
+```
+
+### Prediction
+We consider prediction of rainfall in March 2024 from preceding data. 
+
+```{r} 
+pidx<-grep("2024-03",rownames(SeattleRain))
+fidx<-1:(pidx[1]-1)  
+
+ystar<-SeattleRain[pidx,1] 
+Xstar<-SeattleRain[pidx,-1] 
+
+y<-SeattleRain[fidx,1] 
+X<-SeattleRain[fidx,-1] 
+``` 
+
+Now we construct prediction intervals for the feature vectors in `Xstar`. We construct Bayesian intervals with 
+ 75% nominal coverage, corresponding to an error rate of $\alpha=0.25$. 
+command: 
+```{r,cache=TRUE} 
+fit<-perle(y,X,Xstar,alpha=.25,ymin=0,ymax=60)
+``` 
+
+Lets compare these prediction intervals to the actual values:
+
+```{r} 
+## intervals
+fit$Cystar
+
+## coverage
+cover<-apply(ystar-fit$Cystar,1,prod )<0 
+
+cover
+
+mean(cover) 
+```
+
+
+Now lets try conformal prediction. This requires splitting the data into a model fitting part and a calibration 
+part:
+
+```{r,cache=TRUE} 
+m<-round(length(y)/2) 
+yfit<-y[1:m] ; Xfit<-X[1:m,] 
+ycal<-y[-(1:m)] ; Xcal<-X[-(1:m),]
+
+fit<-perleConformal(yfit,Xfit,Xstar,ycal,Xcal,ymin=0,ymax=60,alpha=.25)
+```
+
+Here is the coverage for the conformal intervals:
+
+```{r} 
+## intervals
+fit$Cystar
+
+## coverage
+cover<-apply(ystar-fit$Cystar,1,prod )<0 
+
+cover
+
+mean(cover) 
+```
+
+
+
+
