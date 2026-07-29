@@ -1,7 +1,7 @@
 PERLE
 ================
 Peter Hoff
-2026-07-25
+2026-07-29
 
 ## The transformed linear model
 
@@ -42,7 +42,7 @@ pak::pak("pdhoff/perle")
 ## Reference
 
 Hoff and Basu (2026). [Extended rank regression for all ordinal
-data](https://arxiv.org/abs/2207.12484).
+data](https://arxiv.org/abs/2607.25006).
 
 ## Basic usage
 

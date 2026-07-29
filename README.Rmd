@@ -39,7 +39,7 @@ pak::pak("pdhoff/perle")
 
 ## Reference
 
-Hoff and Basu (2026). [Extended rank regression for all ordinal data](https://arxiv.org/abs/2207.12484).
+Hoff and Basu (2026). [Extended rank regression for all ordinal data](https://arxiv.org/abs/2607.25006).
 
 
 
